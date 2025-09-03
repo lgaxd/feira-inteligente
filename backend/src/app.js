@@ -3,6 +3,7 @@ const productRoutes = require("./routes/productRoutes");
 const dotenv = require("dotenv");
 const { paginaPrincipal } = require("./controllers/controller");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use(express.json());
 
 app.use("/produtos", productRoutes);
 app.get("/", paginaPrincipal);
+app.use("/images", express.static(path.join(__dirname, "images")));
 
 const PORT = dotenv.config().parsed.PORT || 3000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

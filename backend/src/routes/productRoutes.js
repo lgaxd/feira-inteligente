@@ -1,8 +1,8 @@
 const express = require("express");
 const router = express.Router();
-const { getProducts } = require("../controllers/productController");
+const { getProducts, getProductById } = require("../controllers/productController");
 
-// Rota para listar todos os produtos
 router.get("/", getProducts);
+router.get("/:id", getProductById);
 
 module.exports = router;

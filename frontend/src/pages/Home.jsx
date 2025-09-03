@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function Home() {
     const [products, setProducts] = useState([]);
@@ -11,26 +12,38 @@ export default function Home() {
     }, []);
 
     return (
-        <div className="min-h-screen bg-gray-100 flex flex-col items-center p-6">
-            <h1 className="text-4xl font-bold text-green-700 mb-6">
-                Feira Moderna 🌱 
-            </h1>
-            <h2 className="text-lg text-gray-700 mb-4">
-                Produtos disponíveis na sua feira inteligente:
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl">
-                {products.map((product) => (
-                    <div
-                        key={product.id}
-                        className="bg-white p-5 shadow-lg rounded-xl hover:scale-105 transition-all"
-                    >
-                        <h3 className="mt-3 text-xl font-semibold">{product.name}</h3>
-                        <p className="text-green-600 font-bold text-lg mt-2">
-                            R$ {product.price}
-                        </p>
-                    </div>
-                ))}
-            </div>
+        <div className="flex">
+            {/* Sidebar */}
+            <aside className="w-1/4 bg-gray-200 p-5 min-h-screen">
+                <h1 className="text-2xl font-bold text-green-700">Feira Moderna</h1>
+                <div className="mt-5">
+                    <input
+                        type="text"
+                        placeholder="Buscar produto..."
+                        className="w-full p-2 rounded-lg border"
+                    />
+                </div>
+            </aside>
+
+            {/* Conteúdo Principal */}
+            <main className="flex-1 p-6 bg-gray-100">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    {products.map((product) => (
+                        <Link
+                            key={product.id}
+                            to={`/produto/${product.id}`}
+                            className="bg-white shadow-md rounded-lg p-4 flex flex-col items-center hover:scale-105 transition"
+                        >
+                            <img
+                                src={product.image}
+                                alt={product.name}
+                                className="h-32 w-32 object-cover rounded-lg"
+                            />
+                            <h3 className="text-lg font-semibold mt-2">{product.name}</h3>
+                        </Link>
+                    ))}
+                </div>
+            </main>
         </div>
     );
 }

@@ -1,7 +1,15 @@
 import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
-import './App.css'
+import ProductPage from "./pages/ProductPage";
 
 export default function App() {
-  return <Home />;
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/produto/:id" element={<ProductPage />} />
+      </Routes>
+    </Router>
+  );
 }
